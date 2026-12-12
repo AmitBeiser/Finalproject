@@ -16,7 +16,7 @@ public class Post
     public string ImagePath { get; set; } = null!;
     
     [Required]
-    public string LicensePlateId { get; set; } = null!;
+    public string LicensePlate { get; set; } = null!;
     
     [Required]
     public DateTime CreatedAt { get; set; } = DateTime.Now;

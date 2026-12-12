@@ -8,7 +8,7 @@ public class Vehicle
 {
     [Key]
     public int VehicleId { get; set; }
-
+    
     [Required]
     public string LicensePlate { get; set; } = null!;
 
