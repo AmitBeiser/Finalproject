@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:Parkin30.Views"
+       xmlns:vm="clr-namespace:Parkin30.ViewModels"
+       x:Class="Parkin30.AppShell"
+       x:DataType="vm:AppShellViewModel"
+       Shell.FlyoutBehavior="Flyout"
+       FlowDirection="RightToLeft"
+       Title="Parkin'">
+
+    <Shell.FlyoutHeader>
+        <VerticalStackLayout Padding="20" Spacing="4">
+            <Label Text="Parkin'" Style="{StaticResource PageTitle}" />
+            <Label Text="{Binding UserText, StringFormat='שלום, {0}'}" />
+        </VerticalStackLayout>
+    </Shell.FlyoutHeader>
+
+    <!-- פתוח לכולם -->
+    <FlyoutItem Title="ברוכים הבאים">
+        <ShellContent Route="WelcomeView" ContentTemplate="{DataTemplate views:WelcomeView}" />
+    </FlyoutItem>
+    <FlyoutItem Title="פיד דיווחים">
+        <ShellContent Route="FeedView" ContentTemplate="{DataTemplate views:FeedView}" />
+    </FlyoutItem>
+
+    <!-- לאורח בלבד -->
+    <FlyoutItem Title="התחברות" FlyoutItemIsVisible="{Binding IsGuest}">
+        <ShellContent Route="LoginView" ContentTemplate="{DataTemplate views:LoginView}" />
+    </FlyoutItem>
+
+    <!-- למשתמש מחובר -->
+    <FlyoutItem Title="הרכבים שלי" FlyoutItemIsVisible="{Binding IsLoggedIn}">
+        <ShellContent Route="MyVehiclesView" ContentTemplate="{DataTemplate views:MyVehiclesView}" />
+    </FlyoutItem>
+    <FlyoutItem Title="הפרופיל שלי" FlyoutItemIsVisible="{Binding IsLoggedIn}">
+        <ShellContent Route="ProfileView" ContentTemplate="{DataTemplate views:ProfileView}" />
+    </FlyoutItem>
+
+    <!-- למנהל בלבד -->
+    <FlyoutItem Title="ניהול משתמשים" FlyoutItemIsVisible="{Binding IsAdmin}">
+        <ShellContent Route="AdminView" ContentTemplate="{DataTemplate views:AdminView}" />
+    </FlyoutItem>
+
+    <!-- מסכי מידע -->
+    <FlyoutItem Title="טיפים לחניה">
+        <ShellContent Route="TipsView" ContentTemplate="{DataTemplate views:TipsView}" />
+    </FlyoutItem>
+    <FlyoutItem Title="אודות">
+        <ShellContent Route="AboutView" ContentTemplate="{DataTemplate views:AboutView}" />
+    </FlyoutItem>
+    <FlyoutItem Title="צור קשר">
+        <ShellContent Route="ContactView" ContentTemplate="{DataTemplate views:ContactView}" />
+    </FlyoutItem>
+
+    <Shell.FlyoutFooter>
+        <Button Text="התנתק"
+                Margin="20"
+                Command="{Binding LogoutCommand}"
+                IsVisible="{Binding IsLoggedIn}"
+                Style="{StaticResource DangerButton}" />
+    </Shell.FlyoutFooter>
+
+</Shell>

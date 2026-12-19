@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Parkin30.Views.AboutView"
+             Title="אודות"
+             FlowDirection="RightToLeft">
+
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageContent}">
+
+            <Label Text="אודות Parkin'" Style="{StaticResource PageTitle}" />
+            <Label Text="Parkin' היא אפליקציה חברתית לשיתוף דיווחי חניה. המטרה שלה היא לעודד חניה מתחשבת בדרך נעימה." />
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="למי זה מתאים?" Style="{StaticResource SectionTitle}" />
+                    <Label Text="לנהגים, ולבני משפחה שחולקים רכב ורוצים לדעת מה קורה איתו." />
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="איך זה עובד?" Style="{StaticResource SectionTitle}" />
+                    <Label Text="כשמדווחים על לוחית רישוי שרשומה במערכת, הדיווח מתקשר לרכב אוטומטית." />
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="איך זה בנוי?" Style="{StaticResource SectionTitle}" />
+                    <Label Text=".NET MAUI בגישת MVVM, עם מסד נתונים מקומי SQLite." />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="פרויקט גמר במגמת הנדסת תוכנה" Style="{StaticResource SmallText}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Parkin30.ViewModels"
+             xmlns:models="clr-namespace:Parkin30.Models"
+             x:Class="Parkin30.Views.FeedView"
+             x:DataType="vm:FeedViewModel"
+             Title="פיד דיווחים"
+             FlowDirection="RightToLeft">
+
+    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="12" MaximumWidthRequest="700">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="8">
+            <Label Text="{Binding WelcomeText}" Style="{StaticResource PageTitle}" />
+            <Label Text="{Binding RoleBadgeText}" Style="{StaticResource SmallText}" />
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="דיווח חדש"
+                    Command="{Binding AddPostCommand}"
+                    IsVisible="{Binding CanAddPost}"
+                    Style="{StaticResource PrimaryButton}" />
+                <Button Text="רענן"
+                    Command="{Binding RefreshCommand}"
+                    Style="{StaticResource LinkButton}" />
+            </HorizontalStackLayout>
+            <Label Text="{Binding StatusMessage}"
+                   IsVisible="{Binding HasStatus}"
+                   Style="{StaticResource StatusLabel}">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding IsError}" Value="True">
+                        <Setter Property="TextColor" Value="{StaticResource Danger}" />
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Posts}"
+                        EmptyView="אין עדיין דיווחים להצגה">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Post">
+                    <Border Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding LicensePlate}" Style="{StaticResource SectionTitle}" />
+                            <Label Text="{Binding Caption}" />
+                            <Label Text="{Binding LinkedVehicleModel, StringFormat='רכב רשום: {0}', TargetNullValue='רכב לא רשום במערכת'}"
+                                   Style="{StaticResource SmallText}" />
+                            <Label Style="{StaticResource SmallText}">
+                                <Label.Text>
+                                    <MultiBinding StringFormat="מאת: {0} | {1}">
+                                        <Binding Path="AuthorUserName" />
+                                        <Binding Path="FormattedDate" />
+                                    </MultiBinding>
+                                </Label.Text>
+                            </Label>
+                            <Button Text="מחיקה"
+                                    Command="{Binding DeletePostCommand, Source={RelativeSource AncestorType={x:Type vm:FeedViewModel}}, x:DataType=vm:FeedViewModel}"
+                                    CommandParameter="{Binding .}"
+                                    IsVisible="{Binding CanDelete}"
+                                    HorizontalOptions="Start"
+                                    Style="{StaticResource DangerButton}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Parkin30.ViewModels"
+             xmlns:models="clr-namespace:Parkin30.Models"
+             x:Class="Parkin30.Views.MyVehiclesView"
+             x:DataType="vm:MyVehiclesViewModel"
+             Title="הרכבים שלי"
+             FlowDirection="RightToLeft">
+
+    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="12" MaximumWidthRequest="700">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="8">
+            <Label Text="הרכבים שלי" Style="{StaticResource PageTitle}" />
+            <Button Text="הוספת רכב"
+                    Command="{Binding AddVehicleCommand}"
+                    Style="{StaticResource PrimaryButton}" />
+            <Label Text="{Binding StatusMessage}"
+                   IsVisible="{Binding HasStatus}"
+                   Style="{StaticResource StatusLabel}">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding IsError}" Value="True">
+                        <Setter Property="TextColor" Value="{StaticResource Danger}" />
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Vehicles}"
+                        EmptyView="עדיין לא הוספת רכבים">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Vehicle">
+                    <Border Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding ModelName}" Style="{StaticResource SectionTitle}" />
+                            <Label Text="{Binding LicensePlate}" />
+                            <HorizontalStackLayout Spacing="10" Margin="0,6,0,0">
+                                <Button Text="עריכה"
+                                        Command="{Binding EditVehicleCommand, Source={RelativeSource AncestorType={x:Type vm:MyVehiclesViewModel}}, x:DataType=vm:MyVehiclesViewModel}"
+                                        CommandParameter="{Binding .}"
+                                        Style="{StaticResource PrimaryButton}" />
+                                <Button Text="הסרה"
+                                        Command="{Binding RemoveVehicleCommand, Source={RelativeSource AncestorType={x:Type vm:MyVehiclesViewModel}}, x:DataType=vm:MyVehiclesViewModel}"
+                                        CommandParameter="{Binding .}"
+                                        Style="{StaticResource DangerButton}" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Parkin30.ViewModels"
+             x:Class="Parkin30.Views.WelcomeView"
+             x:DataType="vm:WelcomeViewModel"
+             Title="ברוכים הבאים"
+             FlowDirection="RightToLeft">
+
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageContent}">
+
+            <Label Text="ברוכים הבאים ל-Parkin'" Style="{StaticResource PageTitle}" />
+            <Label Text="הרשת החברתית של החניות: משתפים, מדווחים ומתעדכנים על הרכבים שלכם." />
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="מדווחים על חניה" Style="{StaticResource SectionTitle}" />
+                    <Label Text="כותבים מה ראיתם ומוסיפים את לוחית הרישוי." />
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="מנהלים רכבים" Style="{StaticResource SectionTitle}" />
+                    <Label Text="רושמים רכב ומשתפים אותו עם בני משפחה." />
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="מתעדכנים" Style="{StaticResource SectionTitle}" />
+                    <Label Text="כל הדיווחים מופיעים בפיד אחד." />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="לפיד הדיווחים"
+                    Command="{Binding GoToFeedCommand}"
+                    Style="{StaticResource PrimaryButton}" />
+            <Button Text="התחברות"
+                    Command="{Binding GoToLoginCommand}"
+                    IsVisible="{Binding IsGuest}"
+                    Style="{StaticResource LinkButton}" />
+            <Button Text="הרשמה"
+                    Command="{Binding GoToRegisterCommand}"
+                    IsVisible="{Binding IsGuest}"
+                    Style="{StaticResource LinkButton}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

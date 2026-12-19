@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Parkin30.ViewModels"
+             x:Class="Parkin30.Views.LoginView"
+             x:DataType="vm:LoginViewModel"
+             Title="התחברות"
+             FlowDirection="RightToLeft">
+
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageContent}" VerticalOptions="Center">
+
+            <Label Text="Parkin'"
+                   Style="{StaticResource PageTitle}"
+                   HorizontalOptions="Center" />
+
+            <Label Text="התחברות למערכת"
+                   FontSize="18"
+                   HorizontalOptions="Center"
+                   TextColor="Gray" />
+
+            <Label Text="שם משתמש או אימייל" />
+            <Entry Placeholder="למשל: admin"
+                   Text="{Binding Identifier}"
+                   FlowDirection="LeftToRight"
+                   IsEnabled="{Binding IsNotBusy}" />
+
+            <Label Text="סיסמה" />
+            <Entry Placeholder="הזן סיסמה"
+                   Text="{Binding Password}"
+                   IsPassword="True"
+                   FlowDirection="LeftToRight"
+                   IsEnabled="{Binding IsNotBusy}" />
+
+            <Label Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}"
+                   Style="{StaticResource StatusLabel}"
+                   TextColor="{StaticResource Danger}"
+                   HorizontalOptions="Center" />
+
+            <Button Text="התחבר"
+                    Command="{Binding LoginCommand}"
+                    Style="{StaticResource PrimaryButton}"
+                    IsEnabled="{Binding IsNotBusy}" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               HorizontalOptions="Center" />
+
+            <Button Text="אין לך חשבון? להרשמה"
+                    Command="{Binding GoToRegisterCommand}"
+                    Style="{StaticResource LinkButton}"
+                    IsEnabled="{Binding IsNotBusy}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

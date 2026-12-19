@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Parkin30.ViewModels"
+             x:Class="Parkin30.Views.RegisterView"
+             x:DataType="vm:RegisterViewModel"
+             Title="הרשמה"
+             FlowDirection="RightToLeft">
+
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageContent}">
+
+            <Label Text="יצירת חשבון חדש"
+                   Style="{StaticResource PageTitle}"
+                   HorizontalOptions="Center" />
+
+            <Label Text="שם מלא" />
+            <Entry Placeholder="למשל: ישראל ישראלי"
+                   Text="{Binding FullName}"
+                   IsEnabled="{Binding IsNotBusy}" />
+
+            <Label Text="שם משתמש" />
+            <Entry Placeholder="באנגלית, ללא רווחים"
+                   Text="{Binding UserName}"
+                   FlowDirection="LeftToRight"
+                   IsEnabled="{Binding IsNotBusy}" />
+
+            <Label Text="אימייל" />
+            <Entry Placeholder="name@example.com"
+                   Keyboard="Email"
+                   Text="{Binding Email}"
+                   FlowDirection="LeftToRight"
+                   IsEnabled="{Binding IsNotBusy}" />
+
+            <Label Text="סיסמה" />
+            <Entry Placeholder="לפחות 4 תווים"
+                   IsPassword="True"
+                   Text="{Binding Password}"
+                   FlowDirection="LeftToRight"
+                   IsEnabled="{Binding IsNotBusy}" />
+
+            <Label Text="{Binding StatusMessage}"
+                   IsVisible="{Binding HasStatus}"
+                   Style="{StaticResource StatusLabel}">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding IsError}" Value="True">
+                        <Setter Property="TextColor" Value="{StaticResource Danger}" />
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
+
+            <Button Text="הירשם"
+                    Command="{Binding RegisterCommand}"
+                    Style="{StaticResource PrimaryButton}"
+                    IsEnabled="{Binding IsNotBusy}" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               HorizontalOptions="Center" />
+
+            <Button Text="חזרה להתחברות"
+                    Command="{Binding BackToLoginCommand}"
+                    Style="{StaticResource LinkButton}"
+                    IsEnabled="{Binding IsNotBusy}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

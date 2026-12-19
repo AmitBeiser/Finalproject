@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Parkin30.ViewModels"
+             x:Class="Parkin30.Views.AddPostView"
+             x:DataType="vm:AddPostViewModel"
+             Title="דיווח חדש"
+             FlowDirection="RightToLeft">
+
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageContent}">
+
+            <Label Text="דיווח חניה חדש" Style="{StaticResource PageTitle}" />
+
+            <Label Text="לוחית רישוי" />
+            <Entry Placeholder="12-345-67"
+                   Text="{Binding LicensePlate}"
+                   FlowDirection="LeftToRight"
+                   IsEnabled="{Binding IsNotBusy}" />
+
+            <Label Text="תיאור" />
+            <Editor Placeholder="מה ראית?"
+                    Text="{Binding Caption}"
+                    HeightRequest="110"
+                    IsEnabled="{Binding IsNotBusy}" />
+
+            <Label Text="{Binding StatusMessage}"
+                   IsVisible="{Binding HasStatus}"
+                   Style="{StaticResource StatusLabel}">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding IsError}" Value="True">
+                        <Setter Property="TextColor" Value="{StaticResource Danger}" />
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
+
+            <Button Text="פרסם דיווח"
+                    Command="{Binding SaveCommand}"
+                    IsEnabled="{Binding IsNotBusy}"
+                    Style="{StaticResource PrimaryButton}" />
+            <Button Text="ביטול"
+                    Command="{Binding CancelCommand}"
+                    Style="{StaticResource LinkButton}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

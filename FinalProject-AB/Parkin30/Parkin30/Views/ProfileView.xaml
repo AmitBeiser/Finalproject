@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Parkin30.ViewModels"
+             x:Class="Parkin30.Views.ProfileView"
+             x:DataType="vm:ProfileViewModel"
+             Title="הפרופיל שלי"
+             FlowDirection="RightToLeft">
+
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageContent}">
+
+            <Label Text="הפרופיל שלי" Style="{StaticResource PageTitle}" />
+            <Label Text="{Binding UserName, StringFormat='שם משתמש: {0}'}"
+                   Style="{StaticResource SmallText}" />
+
+            <Label Text="{Binding StatusMessage}"
+                   IsVisible="{Binding HasStatus}"
+                   Style="{StaticResource StatusLabel}">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding IsError}" Value="True">
+                        <Setter Property="TextColor" Value="{StaticResource Danger}" />
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
+
+            <Label Text="שם מלא" />
+            <Entry Placeholder=""
+                   Text="{Binding FullName}"
+                   IsEnabled="{Binding IsNotBusy}" />
+
+            <Label Text="אימייל" />
+            <Entry Placeholder=""
+                   Text="{Binding Email}"
+                   Keyboard="Email"
+                   FlowDirection="LeftToRight"
+                   IsEnabled="{Binding IsNotBusy}" />
+
+            <Button Text="שמור פרטים"
+                    Command="{Binding SaveDetailsCommand}"
+                    Style="{StaticResource PrimaryButton}" />
+
+            <Label Text="שינוי סיסמה" Style="{StaticResource SectionTitle}" />
+            <Label Text="סיסמה נוכחית" />
+            <Entry Placeholder=""
+                   Text="{Binding CurrentPassword}"
+                   IsPassword="True"
+                   FlowDirection="LeftToRight"
+                   IsEnabled="{Binding IsNotBusy}" />
+
+            <Label Text="סיסמה חדשה" />
+            <Entry Placeholder="לפחות 4 תווים"
+                   Text="{Binding NewPassword}"
+                   IsPassword="True"
+                   FlowDirection="LeftToRight"
+                   IsEnabled="{Binding IsNotBusy}" />
+
+            <Label Text="אימות סיסמה חדשה" />
+            <Entry Placeholder=""
+                   Text="{Binding ConfirmPassword}"
+                   IsPassword="True"
+                   FlowDirection="LeftToRight"
+                   IsEnabled="{Binding IsNotBusy}" />
+
+            <Button Text="שנה סיסמה"
+                    Command="{Binding ChangePasswordCommand}"
+                    Style="{StaticResource PrimaryButton}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
