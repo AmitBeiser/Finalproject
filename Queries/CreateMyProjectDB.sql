@@ -5,7 +5,8 @@ CREATE TABLE Users (
                        UserName TEXT NOT NULL UNIQUE,
                        Email TEXT NOT NULL UNIQUE,
                        Password TEXT NOT NULL,
-                       ProfileImagePath TEXT
+                       ProfileImagePath TEXT,
+                       IsBlocked INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE Vehicles (
@@ -16,9 +17,10 @@ CREATE TABLE Vehicles (
 );
 
 CREATE TABLE UserVehicles (
+                              Id INTEGER PRIMARY KEY AUTOINCREMENT,
                               UserId INTEGER NOT NULL,
                               VehicleId INTEGER NOT NULL,
-                              PRIMARY KEY (UserId, VehicleId),
+                              UNIQUE (UserId, VehicleId),
                               FOREIGN KEY (UserId) REFERENCES Users(UserId) ON DELETE CASCADE,
                               FOREIGN KEY (VehicleId) REFERENCES Vehicles(VehicleId) ON DELETE CASCADE
 );
@@ -26,9 +28,9 @@ CREATE TABLE UserVehicles (
 CREATE TABLE Posts (
                        PostId INTEGER PRIMARY KEY AUTOINCREMENT,
                        Caption TEXT NOT NULL,
-                       ImagePath TEXT NOT NULL,
+                       ImagePath TEXT,
                        LicensePlate TEXT NOT NULL,
-                       CreatedAt TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                       CreatedAt INTEGER NOT NULL, -- sqlite-net שומר תאריך כמספר (Ticks)
                        UserId INTEGER NOT NULL,
                        VehicleId INTEGER,
                        FOREIGN KEY (UserId) REFERENCES Users(UserId) ON DELETE CASCADE,
